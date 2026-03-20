@@ -1,0 +1,199 @@
+# AI Knowledge Pipeline
+
+AIツールの実践的な活用情報を自動収集し、NotebookLMに蓄積するパイプライン。
+
+## アーキテクチャ
+
+```
+YouTube / RSS / Reddit / HN
+        ↓ (GAS: 毎朝7時自動実行)
+    字幕取得 + 記事本文取得
+        ↓
+    Claude API で要約・フィルタ
+    「今すぐ使える実践情報」のみ抽出
+        ↓
+    ジャンル別に Google Drive 保存
+    ├── AI-Tools-General/
+    ├── AI-x-AppDev/
+    ├── AI-x-Marketing/
+    └── AI-x-Creative/
+        ↓ (Python: 手動 or cron)
+    NotebookLM に各ノートブックへ投入
+```
+
+## セットアップ
+
+### Step 1: API キーの準備
+
+| API | 取得先 | 費用 |
+|-----|--------|------|
+| Claude API | https://console.anthropic.com/ | 従量課金（要約1件 ≈ $0.005） |
+| YouTube Data API v3 | https://console.cloud.google.com/ | 無料枠で十分 |
+| Google Drive API | 同上（OAuth2.0クライアントID） | 無料 |
+
+**Reddit / Hacker News は API キー不要です。**
+
+### Step 2: GAS プロジェクトの作成
+
+1. https://script.google.com/ にアクセス
+2. 「新しいプロジェクト」を作成
+3. プロジェクト名を `AI-Knowledge-Pipeline` に変更
+4. `gas/` フォルダ内の各ファイルを、以下の順番でGASにコピー:
+
+| GASファイル名 | 元ファイル | 内容 |
+|---------------|-----------|------|
+| `01_config.gs` | gas/01_config.gs | 設定・APIキー |
+| `02_main.gs` | gas/02_main.gs | メイン実行 |
+| `03_youtube.gs` | gas/03_youtube.gs | YouTube収集 |
+| `04_rss.gs` | gas/04_rss.gs | RSSフィード収集 |
+| `05_reddit_hn.gs` | gas/05_reddit_hn.gs | Reddit + HN収集 |
+| `06_summarizer.gs` | gas/06_summarizer.gs | Claude要約 |
+| `07_storage_utils.gs` | gas/07_storage_utils.gs | Drive保存 + ユーティリティ |
+
+5. `07_storage_utils.gs` の `setApiKeys()` 関数内にAPIキーを記入
+6. `setApiKeys()` を実行（1回だけ）
+7. **セキュリティのため、関数内のキー文字列を消す**
+
+### Step 3: YouTube Data API の有効化
+
+1. GCPコンソール → APIとサービス → ライブラリ
+2. 「YouTube Data API v3」を検索して有効化
+3. APIキーを作成（または既存のものを使用）
+
+### Step 4: GAS の権限承認
+
+1. GASエディタで `checkConfig()` を選択して実行
+2. 初回はGoogle アカウントの権限承認ダイアログが出る
+3. 「詳細」→「(プロジェクト名)に移動」→「許可」
+
+### Step 5: テスト実行
+
+```
+GASエディタで以下を順番に実行:
+
+1. checkConfig()          → 設定値の確認
+2. testYouTubeOnly()      → YouTube収集のテスト
+3. testRSSOnly()          → RSS収集のテスト
+4. testSummarizeOne()     → Claude要約のテスト
+5. runDailyCollection()   → 全体の手動実行
+```
+
+### Step 6: 自動トリガーの設定
+
+GASエディタで `setupDailyTrigger()` を1回実行。
+毎朝7時（JST）に自動で `runDailyCollection()` が実行されます。
+
+### Step 7: NotebookLM アップローダー（Python）
+
+```bash
+# 依存パッケージ
+pip install notebooklm-py google-api-python-client google-auth-oauthlib --break-system-packages
+playwright install chromium
+
+# NotebookLM認証（ブラウザが開く）
+notebooklm login
+
+# Google Drive API認証（初回）
+python python/notebooklm_uploader.py --setup-drive
+
+# ドライラン（確認）
+python python/notebooklm_uploader.py --dry-run
+
+# 実行
+python python/notebooklm_uploader.py
+```
+
+## カスタマイズ
+
+### YouTube チャンネルの追加
+
+`01_config.gs` の `YOUTUBE_CHANNELS` に追加:
+
+```javascript
+{ name: 'チャンネル名', channelId: 'UCxxxxxxxx' },
+```
+
+**チャンネルIDの調べ方:**
+1. チャンネルページを開く
+2. URLが `youtube.com/@username` の場合、ページソースで `channelId` を検索
+3. または https://commentpicker.com/youtube-channel-id.php を使用
+
+### 検索キーワードの追加
+
+`YOUTUBE_SEARCH_QUERIES` に追加:
+
+```javascript
+'新しいキーワード 2026',
+```
+
+### RSSフィードの追加
+
+`RSS_FEEDS` に追加:
+
+```javascript
+{ name: 'フィード名', url: 'https://example.com/rss', genre: 'tools' },
+```
+
+genre は `tools`, `dev`, `marketing`, `creative` のいずれか。
+
+### Reddit サブレディットの追加
+
+`REDDIT_SUBREDDITS` に追加:
+
+```javascript
+{ name: 'r/SubName', sub: 'SubName', genre: 'tools', sort: 'hot' },
+```
+
+## コスト見積もり
+
+| 項目 | 月間コスト |
+|------|-----------|
+| Claude API（要約） | 約 $5-15（1日20-50件要約） |
+| YouTube Data API | 無料（1日10,000クォータ以内） |
+| Reddit / HN API | 無料 |
+| Google Drive | 無料 |
+| NotebookLM | 無料 |
+| **合計** | **約 $5-15/月** |
+
+## トラブルシューティング
+
+### GAS の実行時間制限
+
+GASは1回の実行が最大6分。収集量が多い場合:
+- `MAX_ITEMS_PER_SOURCE` を減らす
+- YouTube検索キーワードを減らす
+- 収集とClaude要約を別トリガーに分割
+
+### YouTube 字幕が取得できない
+
+一部の動画は字幕が無効化されています。
+その場合は `description`（概要欄）だけで要約されます。
+Gemini API を追加すれば音声からの文字起こしも可能（将来拡張）。
+
+### NotebookLM のソース上限
+
+1ノートブック50ソースが上限。アップローダーが自動で:
+- 48件に達したら古いソースを統合アーカイブ
+- ジャンル別にノートブックを分割
+
+### Claude API のレート制限
+
+429エラーが出た場合、自動で30秒待ってリトライします。
+頻発する場合は `Utilities.sleep()` の待ち時間を増やしてください。
+
+## ファイル構成
+
+```
+ai-knowledge-pipeline/
+├── README.md                          # このファイル
+├── gas/                               # Google Apps Script
+│   ├── 01_config.gs                   # 設定・APIキー・ソース定義
+│   ├── 02_main.gs                     # メインオーケストレーター
+│   ├── 03_youtube.gs                  # YouTube収集 + 字幕取得
+│   ├── 04_rss.gs                      # RSS/Atomフィード収集
+│   ├── 05_reddit_hn.gs               # Reddit + HN収集
+│   ├── 06_summarizer.gs              # Claude API要約
+│   └── 07_storage_utils.gs           # Drive保存 + ユーティリティ
+└── python/
+    └── notebooklm_uploader.py        # NotebookLMアップローダー
+```

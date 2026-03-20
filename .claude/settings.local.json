@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:best-ai-blogs.hushflowai.com)",
+      "WebFetch(domain:www.readless.app)",
+      "WebFetch(domain:daige.st)",
+      "WebFetch(domain:community.openai.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:openai.com)",
+      "WebFetch(domain:blog.google)",
+      "WebFetch(domain:www.anthropic.com)",
+      "WebFetch(domain:www.deeplearning.ai)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:openrss.org)",
+      "WebFetch(domain:rsshub.app)",
+      "Bash(gh auth status 2>&1)",
+      "Bash(git init && git add -A && git commit -m \"Initial commit: AI Knowledge Manager project\")"
+    ]
+  }
+}
