@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+  <link rel="self" href="https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw"/>
+  <id>yt:channel:UCNJ1Ymd5yFuUPtn21xtRbbw</id>
+  <yt:channelId>UCNJ1Ymd5yFuUPtn21xtRbbw</yt:channelId>
+  <title>AI Explained</title>
+  <entry>
+    <id>yt:video:abc12345678</id>
+    <yt:videoId>abc12345678</yt:videoId>
+    <yt:channelId>UCNJ1Ymd5yFuUPtn21xtRbbw</yt:channelId>
+    <title>How to use Claude Code: full workflow tutorial</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=abc12345678"/>
+    <published>2026-07-12T09:00:00+00:00</published>
+    <updated>2026-07-12T09:05:00+00:00</updated>
+    <media:group>
+      <media:title>How to use Claude Code: full workflow tutorial</media:title>
+      <media:description>Step by step guide: install Claude Code, configure MCP servers, and combine with Cursor for the best coding workflow.</media:description>
+    </media:group>
+  </entry>
+  <entry>
+    <id>yt:video:old99999999</id>
+    <yt:videoId>old99999999</yt:videoId>
+    <yt:channelId>UCNJ1Ymd5yFuUPtn21xtRbbw</yt:channelId>
+    <title>An old video from last month</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=old99999999"/>
+    <published>2026-05-01T09:00:00+00:00</published>
+    <updated>2026-05-01T09:05:00+00:00</updated>
+    <media:group>
+      <media:description>This is old content outside the lookback window.</media:description>
+    </media:group>
+  </entry>
+</feed>

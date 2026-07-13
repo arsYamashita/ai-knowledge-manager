@@ -1,0 +1,40 @@
+[project]
+name = "m5-knowledge-pipeline"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "arsYamashita", email = "yamashita@konoe-system.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "feedparser>=6.0.12",
+    "pyyaml>=6.0.3",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+m5-knowledge-pipeline = "m5_knowledge_pipeline:main"
+
+[build-system]
+requires = ["uv_build>=0.11.15,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "freezegun>=1.5.5",
+    "pytest>=9.1.1",
+    "responses>=0.26.2",
+    "ruff>=0.15.21",
+]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

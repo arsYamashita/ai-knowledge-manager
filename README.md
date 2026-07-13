@@ -2,6 +2,53 @@
 
 AIツールの実践的な活用情報を自動収集し、NotebookLMに蓄積するパイプライン。
 
+## 2026-07-13: M5ローカル版への移行（GAS版はレガシー）
+
+Claude APIキー課金の恒久ゼロ化のため、本リポジトリの収集・要約ロジックは
+**`m5/` に Python で差分移植**されました（社長裁定）。使用方法・設計判断の詳細は
+[`m5/README.md`](./m5/README.md) を参照してください。
+
+### なぜ「差分」移植か — M2 との重複チェック
+
+M5 のObsidian vault側で、M2 軍師が `scripts/collect_ai_news.py`
+（"AI Knowledge Pipeline v2.0"、`10_Intelligence/daily/YYYY-MM-DD.md` に毎日出力、
+Claude/Gemini APIキー不使用）を**既に本番稼働**させていることが判明しました。
+GAS版のソースリストとほぼ完全に重複していたため、フル移植ではなく差分だけを
+`m5/` に実装しています。
+
+| ソース | GAS版 (01_config.gs) | M2 (collect_ai_news.py) | 判定 |
+|---|---|---|---|
+| Anthropic Blog | RSS (mirror) | HTMLスクレイプ | 重複 → 除外 |
+| OpenAI Blog | RSS | RSS | 重複 → 除外 |
+| Google AI Blog | RSS | RSS | 重複 → 除外 |
+| Hugging Face Blog | RSS | RSS | 重複 → 除外 |
+| The Batch (Andrew Ng) | RSS | 未収録（コメントで"unavailable"と明記） | **差分 → m5/ に移植** |
+| Simon Willison | RSS | 未収録 | **差分 → m5/ に移植** |
+| Hacker News (AI) | hnrss (Algolia相当) | hnrss（同一URL）+ Firebase Direct | 重複 → 除外 |
+| r/ClaudeAI, r/ChatGPT, r/LocalLLaMA, r/StableDiffusion, r/FlutterDev, r/SunoAI | Reddit JSON | 同一6subs（+r/cursor） | 重複 → 除外 |
+| YouTube channels (AI Explained等5ch) | Data API v3 | 同一5chリストだが `YOUTUBE_API_KEY` 未設定で **実際はSKIPPED**（無効化状態） | **差分 → m5/ に公開Atom RSSフィードで実収集** |
+| YouTube 検索クエリ | Data API v3 | 同上（キー無しでSKIPPED） | 非スコープ（公開の無認証検索APIが存在しないため） |
+| Claude要約（SUMMARIZE_PROMPT: 何ができるか/手順/組み合わせ） | Claude API | 正規表現ベースの「実践スコア」のみ、構造化要約なし | **差分 → m5/ でOllama gemmaにより実装（最大の付加価値）** |
+| GitHub Trending | — | あり | M2のみ（GAS版に無し、対象外） |
+| NotebookLM自動アップロード | notebooklm_uploader.py | — | Phase 2（今回は非スコープ、認証が別問題） |
+
+判断基準: ソースの収集経路が実際に機能している場合は重複除外しM2に一任。
+コード上はリストにあってもAPIキー未設定で実際は収集されていない
+（YouTube）、またはM2側に存在しない（The Batch, Simon Willison, 要約の質）
+場合のみ `m5/` で実装。Reddit/HN/主要RSSブログの再収集はしていない
+（同一の外部エンドポイントへの二重アクセス・二重LLM負荷を避けるため）。
+
+### GAS版の停止（社長作業・所要2分）
+
+GAS版は今後レガシーとして読み取り専用に降格します。以下は社長の手動作業です
+（M5からは自動実行しません）:
+
+1. https://script.google.com/ で本プロジェクトを開く
+2. 左メニュー「トリガー」→ `runDailyCollection` の日次トリガーを削除
+3. 「プロジェクトの設定」→ スクリプトプロパティから `CLAUDE_API_KEY` /
+   `GEMINI_API_KEY` / `YOUTUBE_API_KEY` を削除し、Anthropic Console /
+   Google AI Studio / GCP Console 側でも該当キーを失効（Revoke）させる
+
 ## アーキテクチャ
 
 ```

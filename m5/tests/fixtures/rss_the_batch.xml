@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>The Batch</title>
+  <link>https://www.deeplearning.ai/the-batch/</link>
+  <item>
+    <title>How to fine-tune small models for agent workflows</title>
+    <link>https://www.deeplearning.ai/the-batch/fine-tune-small-models/</link>
+    <description>&lt;p&gt;A step by step guide to combining LoRA fine-tuning with agent tool use.&lt;/p&gt;</description>
+    <pubDate>Sun, 12 Jul 2026 08:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Weekly AI research roundup</title>
+    <link>https://www.deeplearning.ai/the-batch/weekly-roundup/</link>
+    <description>News summary only, no practical steps.</description>
+    <pubDate>Sun, 12 Jul 2026 08:00:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>

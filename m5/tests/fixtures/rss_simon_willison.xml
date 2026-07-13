@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Simon Willison's Weblog</title>
+  <id>https://simonwillison.net/</id>
+  <entry>
+    <title>Setting up a local Ollama + gemma summarization pipeline</title>
+    <link href="https://simonwillison.net/2026/Jul/12/ollama-gemma-pipeline/" rel="alternate"/>
+    <id>https://simonwillison.net/2026/Jul/12/ollama-gemma-pipeline/</id>
+    <published>2026-07-12T10:00:00Z</published>
+    <updated>2026-07-12T10:00:00Z</updated>
+    <summary type="html">A practical walkthrough of running gemma locally via Ollama and wiring it into a content pipeline, with prompt examples.</summary>
+  </entry>
+</feed>
