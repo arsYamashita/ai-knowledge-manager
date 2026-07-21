@@ -20,7 +20,7 @@ from pathlib import Path
 # Environment / paths
 # ---------------------------------------------------------------------------
 
-VAULT_PATH = Path(os.environ.get("VAULT_PATH", os.path.expanduser("~/Documents/my-vault")))
+VAULT_PATH = Path(os.environ.get("VAULT_PATH", os.path.expanduser("~/my-vault")))
 OUTPUT_DIR = VAULT_PATH / "60_AI_News" / "knowledge_pipeline"
 M2_DAILY_DIR = VAULT_PATH / "10_Intelligence" / "daily"
 

@@ -37,7 +37,7 @@ uv sync
 uv run python -m m5_knowledge_pipeline.pipeline
 
 # 環境変数
-VAULT_PATH=~/Documents/my-vault \
+VAULT_PATH=~/my-vault \
 OLLAMA_HOST=http://localhost:11434 \
 OLLAMA_MODEL=gemma4:e4b \
 uv run python -m m5_knowledge_pipeline.pipeline
@@ -56,7 +56,7 @@ uv run ruff check .
 
 ## 出力
 
-`~/Documents/my-vault/60_AI_News/knowledge_pipeline/YYYY-MM-DD.md`
+`~/my-vault/60_AI_News/knowledge_pipeline/YYYY-MM-DD.md`
 
 同日の再実行は既存ファイルに追記（新規アイテムのみ、frontmatter のカウンタはマージ）。
 URL 正規化ベースの冪等性を持ち、以下すべてと突合してから要約する:

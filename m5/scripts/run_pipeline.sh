@@ -9,7 +9,7 @@
 set -euo pipefail
 
 PROJECT_DIR="$HOME/Projects/ai-knowledge-manager/m5"
-export VAULT_PATH="${VAULT_PATH:-$HOME/Documents/my-vault}"
+export VAULT_PATH="${VAULT_PATH:-$HOME/my-vault}"
 export PIPELINE_LOG_FILE="${PIPELINE_LOG_FILE:-$HOME/Library/Logs/ai-knowledge-pipeline.log}"
 
 cd "$PROJECT_DIR"
