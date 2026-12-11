@@ -141,7 +141,7 @@ ai-knowledge-pipeline/
 
 - `summarizeWithClaude(item)`:
   - Anthropic Messages API (`https://api.anthropic.com/v1/messages`) を使用
-  - モデル: `claude-sonnet-4-20250514`
+  - モデル: Sonnet 4.6。ID は `01_config.gs` の `CONFIG` にだけ書く
   - ヘッダー: `x-api-key`, `anthropic-version: 2023-06-01`
   - 429エラー時は30秒待ってリトライ（1回のみ）
   - レスポンスの `content[].text` を結合して返す

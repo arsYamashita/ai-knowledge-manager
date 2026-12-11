@@ -13,7 +13,9 @@
 const CONFIG = {
   // Claude API（最終キュレーションに使用）
   CLAUDE_API_KEY: PropertiesService.getScriptProperties().getProperty('CLAUDE_API_KEY') || '',
-  CLAUDE_MODEL: 'claude-sonnet-4-20250514',
+  // モデル ID はここだけに書く (tests/gas_model_id.test.mjs が直書きを検出する)。
+  // Sonnet 4 は 2026-06-15 に提供が終わったので Sonnet 4.6 にした。
+  CLAUDE_MODEL: 'claude-sonnet-4-6',
 
   // Gemini API（YouTube動画分析に使用）
   GEMINI_API_KEY: PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY') || '',

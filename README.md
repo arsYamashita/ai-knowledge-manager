@@ -244,3 +244,20 @@ ai-knowledge-pipeline/
 └── python/
     └── notebooklm_uploader.py        # NotebookLMアップローダー
 ```
+
+## GAS版のモデル ID と試験
+
+GAS版の2つのプロジェクト（リポジトリ直下と `ai-knowledge-pipeline/gas/`）は、
+要約に使うモデル ID をそれぞれの `01_config.gs` の `CONFIG` にだけ書きます。
+2026-12-11 に、提供が終わった Sonnet 4 から Sonnet 4.6 へ替えました。
+
+GAS には試験の枠組みがないため、Node の vm で `01_config.gs` と `06_summarizer.gs` を
+読み込み、`UrlFetchApp` を差し替えて API に送るモデル ID を確かめます。
+本物の API は呼びません。
+
+```bash
+node --test tests/
+```
+
+`06_summarizer.gs` などにモデル ID を直書きすると、この試験が失敗します。
+本番の GAS への反映（clasp push や手でのコピー）は、この試験とは別に行ってください。
