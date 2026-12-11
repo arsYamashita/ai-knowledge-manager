@@ -127,7 +127,7 @@ sort は `hot`, `new`, `top` のいずれか。
 
 | サービス | 月間コスト |
 |---------|-----------|
-| Claude API (claude-sonnet-4-20250514) | $5〜15（収集量による） |
+| Anthropic API（Sonnet 4.6） | $5〜15（収集量による） |
 | YouTube Data API v3 | 無料（日次10,000クォータ内） |
 | Google Apps Script | 無料 |
 | Google Drive | 無料（15GB内） |

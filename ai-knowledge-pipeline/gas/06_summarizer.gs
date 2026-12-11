@@ -27,7 +27,7 @@ function summarizeWithClaude(item) {
   ].join('\n');
 
   var payload = {
-    model: 'claude-sonnet-4-20250514',
+    model: CONFIG.CLAUDE_MODEL,
     max_tokens: 1500,
     messages: [
       {
